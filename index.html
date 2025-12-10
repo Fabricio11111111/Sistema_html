@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cartelera Interactiva</title>
+    <link rel="stylesheet" href="index.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"> <!-- Iconos Font Awesome -->
+</head>
+<body>
+    <header>
+        <h1><i class="fas fa-clapperboard"></i> Mi Cartelera Bonita</h1>
+        <p>Explora estas películas increíbles</p>
+    </header>
+
+    <main class="gallery" id="gallery">
+        <!-- Las cards se generan dinámicamente con JS -->
+    </main>
+
+    <!-- Modal para ver detalles de película -->
+    <div id="modal" class="modal">
+        <span class="close"><i class="fas fa-times"></i></span>
+        <div class="modal-wave"></div> <!-- Efecto onda en modal -->
+        <img class="modal-content" id="modal-image">
+        <div class="movie-info">
+            <h2 id="modal-title"></h2>
+            <p id="modal-year-rating"></p>
+            <p id="modal-description"></p>
+        </div>
+        <div class="nav-arrows">
+            <button id="prev"><i class="fas fa-chevron-left"></i></button>
+            <button id="next"><i class="fas fa-chevron-right"></i></button>
+        </div>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+</html>

@@ -1,0 +1,358 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); /* Gradiente oscuro cine */
+    color: white;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+header {
+    text-align: center;
+    padding: 2rem;
+    animation: headerWave 1.5s ease-out;
+}
+
+@keyframes headerWave {
+    0% { opacity: 0; transform: translateY(-50px) scale(0.8); }
+    50% { transform: translateY(10px) scale(1.1); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+h1 i {
+    margin-right: 0.5rem;
+    color: #FFD700; /* Dorado para claqueta */
+    animation: iconPulse 2s infinite;
+}
+
+@keyframes iconPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+/* Grid Responsive para 6 posters */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.gallery:empty::after {
+    content: "¡Lanza el proyector! Agrega películas en JS 🎬";
+    grid-column: 1 / -1;
+    text-align: center;
+    font-size: 1.5rem;
+    opacity: 0.7;
+    padding: 2rem;
+}
+
+.card {
+    position: relative;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3); /* Sombra más dramática */
+    cursor: pointer;
+    background: #1a1a2e;
+    opacity: 0;
+    transform: translateY(50px) rotateY(90deg);
+    transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.card img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+    aspect-ratio: 2/3; /* Ratio vertical para posters */
+}
+
+.card.animate-in {
+    opacity: 1;
+    transform: translateY(0) rotateY(0deg);
+    animation: waveReveal 0.8s ease-out forwards;
+}
+
+/* Delays para 6 cards */
+.card:nth-child(1) { animation-delay: 0.1s; }
+.card:nth-child(2) { animation-delay: 0.2s; }
+.card:nth-child(3) { animation-delay: 0.3s; }
+.card:nth-child(4) { animation-delay: 0.4s; }
+.card:nth-child(5) { animation-delay: 0.5s; }
+.card:nth-child(6) { animation-delay: 0.6s; }
+
+@keyframes waveReveal {
+    0% { 
+        opacity: 0; 
+        transform: translateY(50px) rotateY(90deg) scale(0.8); 
+    }
+    50% { 
+        transform: translateY(-10px) rotateY(45deg) scale(1.05); 
+    }
+    100% { 
+        opacity: 1; 
+        transform: translateY(0) rotateY(0deg) scale(1); 
+    }
+}
+
+.card:hover {
+    transform: translateY(-15px) rotateY(5deg) rotateX(5deg) scale(1.05);
+    box-shadow: 0 25px 50px rgba(255, 215, 0, 0.2); /* Glow dorado */
+    z-index: 10;
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.card:hover .overlay {
+    opacity: 1;
+}
+
+.overlay span {
+    background: rgba(255,255,255,0.95);
+    color: #333;
+    padding: 1rem 1.5rem;
+    border-radius: 50px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 80%;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    animation: pulseGlow 1s infinite alternate;
+}
+
+.overlay span i {
+    font-size: 1.5rem;
+    color: #ff6b6b; /* Rojo para play */
+    transition: transform 0.3s ease;
+}
+
+.card:hover .overlay span i {
+    transform: scale(1.2);
+}
+
+@keyframes pulseGlow {
+    0% { box-shadow: 0 0 5px rgba(255,255,255,0.5); }
+    100% { box-shadow: 0 0 20px rgba(255,255,255,1); }
+}
+
+/* Scroll Reveal */
+.card.reveal {
+    animation: scrollZoom 0.6s ease-out;
+}
+
+@keyframes scrollZoom {
+    from { transform: scale(0.9) translateY(20px); opacity: 0.8; }
+    to { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+/* Modal con info de película */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.95);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.modal.show {
+    display: block;
+    opacity: 1;
+    animation: modalParallax 0.8s ease-out;
+}
+
+@keyframes modalParallax {
+    0% { 
+        background: rgba(0,0,0,0); 
+        transform: scale(1.2) rotateZ(-2deg); 
+    }
+    100% { 
+        background: rgba(0,0,0,0.95); 
+        transform: scale(1) rotateZ(0); 
+    }
+}
+
+.modal-wave {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, transparent 20%, rgba(255, 215, 0, 0.05) 100%); /* Dorado sutil */
+    opacity: 0;
+    animation: waveExpand 2s ease-out infinite;
+    pointer-events: none;
+}
+
+@keyframes waveExpand {
+    0% { transform: scale(0); opacity: 1; }
+    100% { transform: scale(3); opacity: 0; }
+}
+
+.modal-content {
+    margin: auto;
+    display: block;
+    width: 40%; /* Más ancho para poster vertical */
+    max-width: 400px;
+    max-height: 80%;
+    object-fit: contain;
+    padding-top: 5rem;
+    float: left; /* Poster a la izquierda */
+    transform: scale(0.5) rotateY(90deg);
+    transition: transform 0.6s ease;
+}
+
+.modal.show .modal-content {
+    transform: scale(1) rotateY(0deg);
+}
+
+.movie-info {
+    float: right;
+    width: 55%;
+    padding: 2rem;
+    text-align: left;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.movie-info h2 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    color: #FFD700;
+}
+
+#modal-year-rating {
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+    opacity: 0.8;
+}
+
+#modal-year-rating i {
+    color: #FFD700;
+    margin-right: 0.2rem;
+}
+
+#modal-description {
+    line-height: 1.6;
+    opacity: 0.9;
+}
+
+.close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    color: white;
+    font-size: 2rem;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.3);
+}
+
+.close:hover {
+    transform: rotate(180deg) scale(1.2);
+    background: rgba(0,0,0,0.5);
+}
+
+.close i {
+    transition: color 0.3s ease;
+}
+
+.close:hover i {
+    color: #ff6b6b;
+}
+
+.nav-arrows {
+    position: absolute;
+    top: 50%;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 2rem;
+    transform: translateY(-50%);
+}
+
+.nav-arrows button {
+    background: rgba(255,255,255,0.2);
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    padding: 1.5rem;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+}
+
+.nav-arrows button:hover {
+    background: rgba(255,255,255,0.4);
+    transform: scale(1.2) rotate(180deg);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .gallery {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    h1 { font-size: 2rem; }
+    .overlay span { 
+        flex-direction: column; 
+        gap: 0.2rem; 
+        padding: 0.8rem 1rem; 
+    }
+    .nav-arrows button { 
+        width: 50px; 
+        height: 50px; 
+        padding: 1rem; 
+        font-size: 1.2rem; 
+    }
+    .modal-content { width: 100%; float: none; }
+    .movie-info { float: none; width: 100%; padding: 1rem; }
+}
